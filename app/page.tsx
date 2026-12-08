@@ -399,8 +399,8 @@ export default function HomePage() {
         >
           <div className="absolute inset-0 opacity-25">
             <Image
-              src="/images/login-scenic-overlook.jpg"
-              alt="Misty mountain forest panorama"
+              src="/images/forest-impact-panorama.jpg"
+              alt="Misty pine forest and layered mountain ridges panorama"
               fill
               sizes="100vw"
               referrerPolicy="no-referrer"
