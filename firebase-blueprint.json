@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "Trip": {
+      "title": "Trip",
+      "description": "A collaborative group trip with route, currency, join code, and lifecycle status.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "origin": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 6 },
+        "joinCode": { "type": "string", "pattern": "^[A-Z0-9]{6}$", "maxLength": 6 },
+        "status": { "type": "string", "enum": ["open", "closed"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "origin", "destination", "startDate", "endDate", "currency", "joinCode", "status", "createdBy", "createdAt"]
+    },
+    "TripCodeLookup": {
+      "title": "TripCodeLookup",
+      "description": "Join code lookup index allowing signed-in travelers with a 6-char code to resolve the trip ID before joining.",
+      "type": "object",
+      "properties": {
+        "tripId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "origin": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "destination": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "startDate": { "type": "string", "maxLength": 10 },
+        "endDate": { "type": "string", "maxLength": 10 },
+        "currency": { "type": "string", "minLength": 3, "maxLength": 6 },
+        "joinCode": { "type": "string", "pattern": "^[A-Z0-9]{6}$", "maxLength": 6 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tripId", "name", "origin", "destination", "startDate", "endDate", "currency", "joinCode", "createdBy", "createdAt"]
+    },
+    "TripMember": {
+      "title": "TripMember",
+      "description": "A traveler participating in a trip, with role and join/leave timestamps.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["admin", "member"] },
+        "joinedAt": { "type": "string", "minLength": 10, "maxLength": 40 },
+        "leftAt": { "type": "string", "maxLength": 40 },
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 }
+      },
+      "required": ["name", "role", "joinedAt", "leftAt", "uid"]
+    },
+    "TripStop": {
+      "title": "TripStop",
+      "description": "An ordered stop along the trip route with schedule, notes, and travel mode to the next stop.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "order": { "type": "number" },
+        "arrival": { "type": "string", "maxLength": 40 },
+        "departure": { "type": "string", "maxLength": 40 },
+        "stayMinutes": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "modeToNext": { "type": "string", "enum": ["car", "bus", "train", "flight", "bike", "walk"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" }
+      },
+      "required": ["name", "order", "arrival", "departure", "stayMinutes", "notes", "modeToNext"]
+    },
+    "TripExpense": {
+      "title": "TripExpense",
+      "description": "A shared trip expense stored in integer minor units (paise) with split shares map.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "amountMinor": { "type": "integer" },
+        "category": { "type": "string", "enum": ["stay", "food", "transport", "activities", "shopping", "other"] },
+        "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "paidBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "splitType": { "type": "string", "enum": ["equal", "exact"] },
+        "shares": { "type": "object" },
+        "isFixed": { "type": "boolean" },
+        "adminOverride": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "amountMinor", "category", "date", "paidBy", "splitType", "shares", "isFixed", "adminOverride", "createdBy", "createdAt"]
+    },
+    "ActivityItem": {
+      "title": "ActivityItem",
+      "description": "Real-time activity feed event inside a trip.",
+      "type": "object",
+      "properties": {
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "action": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "type": { "type": "string", "enum": ["trip", "route", "expense", "member"] },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorName", "action", "type", "createdBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/Trip" },
+      "description": "Top-level trip metadata and open/closed state."
+    },
+    "/tripCodes/{joinCode}": {
+      "schema": { "$ref": "#/entities/TripCodeLookup" },
+      "description": "Direct get-only lookup mapping 6-char join codes to tripId and summary."
+    },
+    "/trips/{tripId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/TripMember" },
+      "description": "Trip members keyed by memberId (uid for joined users)."
+    },
+    "/trips/{tripId}/stops/{stopId}": {
+      "schema": { "$ref": "#/entities/TripStop" },
+      "description": "Ordered route stops with float order and leg travel modes."
+    },
+    "/trips/{tripId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/TripExpense" },
+      "description": "Shared expenses with integer minor-unit shares map."
+    },
+    "/trips/{tripId}/activity/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityItem" },
+      "description": "Immutable real-time activity feed entries."
+    }
+  }
+}

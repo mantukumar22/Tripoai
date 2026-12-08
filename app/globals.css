@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+    --font-serif: var(--font-fraunces), Georgia, serif;
+    --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  .font-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Compositor-only sky atmosphere animations (clouds drifting & birds gliding) */
+@keyframes cloudDriftSlow {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  50% {
+    transform: translate3d(8%, -4px, 0);
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+
+@keyframes cloudDriftReverse {
+  0% {
+    transform: translate3d(10%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-10%, 3px, 0);
+  }
+  100% {
+    transform: translate3d(10%, 0, 0);
+  }
+}
+
+@keyframes birdGlideOne {
+  0% {
+    transform: translate3d(-8vw, 14px, 0) scale(0.92);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(42vw, -12px, 0) scale(1);
+    opacity: 0.85;
+  }
+  90% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(96vw, 8px, 0) scale(0.88);
+    opacity: 0;
+  }
+}
+
+@keyframes birdGlideTwo {
+  0% {
+    transform: translate3d(-10vw, -6px, 0) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  55% {
+    transform: translate3d(48vw, 10px, 0) scale(0.92);
+    opacity: 0.72;
+  }
+  92% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate3d(98vw, -14px, 0) scale(0.78);
+    opacity: 0;
+  }
+}
+
+@keyframes wingFlap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.55);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDriftSlow 38s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloud-reverse {
+  animation: cloudDriftReverse 48s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-bird-one {
+  animation: birdGlideOne 26s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-bird-two {
+  animation: birdGlideTwo 34s linear infinite;
+  animation-delay: -11s;
+  will-change: transform, opacity;
+}
+
+.animate-bird-three {
+  animation: birdGlideOne 30s linear infinite;
+  animation-delay: -19s;
+  will-change: transform, opacity;
+}
+
+.animate-wing {
+  transform-origin: center;
+  animation: wingFlap 1.15s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-reverse,
+  .animate-bird-one,
+  .animate-bird-two,
+  .animate-bird-three,
+  .animate-wing {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
