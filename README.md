@@ -37,7 +37,7 @@
 ## Extra Features Implemented
 
 1. **Pre-filled Demo Trip ("Try Demo — Rajasthan Trip")**: Seeds *Delhi → Jaipur → Ajmer (order 2.5) → Pushkar → Udaipur* with Aman (admin), Riya, Karan, and Day-4 late joiner Neha, plus a ₹9,000 pre-booked hotel, ₹2,400 dinner, and ₹1,200 scooter rental.
-2. **Optional AI Stop Suggestions (`/api/suggest`)**: Uses Gemini (`gemini-4-hydrogen` via `@google/genai`) server-side to suggest places to visit, local dishes, and transit timing per stop—gracefully degrading if `GEMINI_API_KEY` is absent. Never used for money calculations.
+2. **Optional AI Stop Suggestions (`/api/suggest`)**: Uses Gemini (`gemini-4-hydrogen` via `@google/genai`) server-side to suggest places to visit, local dishes, and transit timing per stop—gracefully degrading if `GEMINI_API_KEY_TRIPO` is absent. Never used for money calculations.
 3. **Interactive OpenStreetMap / Leaflet Route Map**: Free map with numbered stop markers, route polyline, and popups (zero API key required), with graceful offline fallback.
 4. **Export Settlement Image (PNG) & Print / PDF**: Client-side HTML5 Canvas PNG export and print-ready summary view alongside clipboard sharing.
 5. **Real-Time Activity Feed**: Live stream of route edits, member joins/leaves, and expense updates.
@@ -90,15 +90,15 @@ Copy `.env.example` to `.env.local` for local development or configure in Vercel
 
 | Variable | Required | Description |
 | :--- | :--- | :--- |
-| `GEMINI_API_KEY` | Optional | Server-only key for `/api/suggest` stop recommendations. App works fully without it. |
+| `GEMINI_API_KEY_TRIPO` | Optional | Server-only key for `/api/suggest` stop recommendations. App works fully without it. |
 | `APP_URL` | Optional | Public URL of your deployment (e.g., `https://tripsplit.vercel.app`). |
-| `NEXT_PUBLIC_FIREBASE_API_KEY` | For Vercel | Firebase Web API key (optional locally if `firebase-applet-config.json` is present). |
-| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN` | For Vercel | Firebase Auth domain. |
-| `NEXT_PUBLIC_FIREBASE_PROJECT_ID` | For Vercel | Firebase project ID. |
-| `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET` | For Vercel | Firebase storage bucket. |
-| `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | For Vercel | Firebase sender ID. |
-| `NEXT_PUBLIC_FIREBASE_APP_ID` | For Vercel | Firebase app ID. |
-| `NEXT_PUBLIC_FIREBASE_FIRESTORE_DATABASE_ID` | For Vercel | Firestore database ID (use `(default)` on standard Firebase projects). |
+| `FIREBASE_API_KEY` | For Vercel | Firebase Web API key (optional locally if `firebase-applet-config.json` is present). |
+| `FIREBASE_AUTH_DOMAIN` | For Vercel | Firebase Auth domain. |
+| `FIREBASE_PROJECT_ID` | For Vercel | Firebase project ID. |
+| `FIREBASE_STORAGE_BUCKET` | For Vercel | Firebase storage bucket. |
+| `FIREBASE_MESSAGING_SENDER_ID` | For Vercel | Firebase sender ID. |
+| `FIREBASE_APP_ID` | For Vercel | Firebase app ID. |
+| `FIREBASE_FIRESTORE_DATABASE_ID` | For Vercel | Firestore database ID (use `(default)` on standard Firebase projects). |
 
 ---
 
